@@ -32,3 +32,7 @@ Node 22+。`npm ci`、`npm run dev`。驗證：`npm run typecheck`、`npm test`�
 官方核對來源列於小叮嚀與 `officialSources`。管制資訊會變動，請出發前再次確認。
 
 Huninn 字型採 SIL Open Font License，詳見 `public/fonts/OFL.txt`。字型子集可執行 `node scripts/subset-font.mjs` 重建。
+
+## 瀏覽人次
+頁面頂端使用不蒜子 page_pv 跨裝置累計本旅程頁面的開啟次數；每次整頁載入請求一次，HashRouter 切換不重複請求。自功能上線後開始統計，非不重複訪客數。計數服務無法連線時顯示暫時無法讀取，不捏造數字。localhost 預覽不計數。不同網域的分享網址分別統計。
+
