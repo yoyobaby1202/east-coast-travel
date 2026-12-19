@@ -1,0 +1,1910 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Huninn;
+  src: url("../public/fonts/huninn-trip.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+#maple-app {
+  --md-ink: #493c35;
+  --md-paper: #fffcf6;
+  --md-red: #bd624d;
+  --md-orange: #e5ab65;
+  --md-leaf: #dba24e;
+  --md-soft: #f5e2cb;
+  --md-day: #e3ae70;
+  --md-day-soft: #f6e7d2;
+  --md-radius: 22px;
+  font-family: "Huninn", "PingFang TC", sans-serif;
+  color: var(--md-ink);
+  padding: 14px 10px 24px;
+  background: transparent;
+}
+#maple-app * {
+  box-sizing: border-box;
+}
+#maple-app .md-shell {
+  max-width: 860px;
+  width: 100%;
+  margin: auto;
+  background: var(--md-paper);
+  border: 3px solid var(--md-ink);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 5px 6px 0 #493c351c;
+}
+#maple-app h1,
+#maple-app h2,
+#maple-app h3,
+#maple-app p {
+  margin: 0;
+  font-weight: 400;
+}
+#maple-app h1 {
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+#maple-app h2 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+#maple-app h3 {
+  font-size: 16px;
+  line-height: 1.65;
+}
+#maple-app p {
+  font-size: 13px;
+  line-height: 1.85;
+}
+#maple-app small {
+  font-size: 12px;
+  line-height: 1.7;
+}
+#maple-app button,
+#maple-app input {
+  font-family: inherit;
+  color: var(--md-ink);
+  font-size: 13px;
+  touch-action: manipulation;
+}
+#maple-app button {
+  font-weight: 400;
+}
+#maple-app [hidden] {
+  display: none !important;
+}
+#maple-app .md-top {
+  padding: 11px 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 2px solid var(--md-ink);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  background: #f9edda;
+}
+#maple-app .md-top > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#maple-app .md-hero {
+  padding: 24px 21px 0;
+  position: relative;
+}
+#maple-app .md-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8b624d;
+  display: block;
+  margin-bottom: 9px;
+}
+#maple-app .md-couple {
+  display: inline-block;
+  background: #f2d6bf;
+  border: 2px solid var(--md-ink);
+  border-radius: 50px;
+  padding: 5px 13px;
+  font-size: 13px;
+  transform: rotate(-3deg);
+  margin-bottom: 13px;
+}
+#maple-app .md-hero h1 > span {
+  color: #a35240;
+}
+#maple-app .md-hero-copy {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #8b6c59;
+}
+#maple-app .md-scenery {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+#maple-app .md-scenery * {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#maple-app .md-count {
+  position: absolute;
+  right: 20px;
+  top: 28px;
+  border: 2px solid var(--md-ink);
+  border-radius: 50%;
+  background: var(--md-orange);
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transform: rotate(8deg);
+}
+#maple-app .md-count strong {
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.15;
+}
+#maple-app .md-count small {
+  font-size: 11px;
+}
+#maple-app .md-flights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 5px 19px 21px;
+}
+#maple-app .md-flight {
+  border: 2px solid var(--md-ink);
+  border-radius: 16px;
+  background: #fffaf0;
+  overflow: hidden;
+}
+#maple-app .md-flight-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f0d4bd;
+  border-bottom: 2px solid var(--md-ink);
+  padding: 7px 9px;
+  font-size: 11px;
+  gap: 4px;
+}
+#maple-app .md-flight:last-child .md-flight-title {
+  background: #eddcb9;
+}
+#maple-app .md-flight-body {
+  padding: 11px 10px;
+}
+#maple-app .md-flight-leg {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#maple-app .md-flight-leg:last-child {
+  margin-bottom: 0;
+}
+#maple-app .md-flight-leg span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#maple-app .md-flight-leg > div {
+  text-align: right;
+}
+#maple-app .md-flight-leg strong {
+  font-size: 20px;
+  font-weight: 400;
+  display: block;
+  line-height: 1.25;
+}
+#maple-app .md-flight-leg small {
+  display: block;
+  color: #8b6c59;
+  font-size: 11px;
+}
+#maple-app .md-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 11px 16px;
+  border-top: 3px solid var(--md-ink);
+  border-bottom: 3px solid var(--md-ink);
+  background: var(--md-paper);
+}
+#maple-app .md-nav button {
+  min-height: 40px;
+  min-width: 79px;
+  padding: 7px 13px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+}
+#maple-app .md-nav button[aria-selected="true"] {
+  background: #e9b496;
+  border-color: var(--md-ink);
+}
+#maple-app .md-body {
+  padding: 0 19px 23px;
+}
+#maple-app .md-picker {
+  padding-top: 17px;
+  position: relative;
+}
+#maple-app .md-rail {
+  position: relative;
+  height: 75px;
+  margin: 0 1px;
+}
+#maple-app .md-track {
+  position: absolute;
+  top: 48px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--md-ink);
+  border-radius: 6px;
+}
+#maple-app .md-ties {
+  position: absolute;
+  top: 43px;
+  left: 10%;
+  width: 80%;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 11px,
+    var(--md-ink) 11px,
+    var(--md-ink) 14px,
+    transparent 14px,
+    transparent 24px
+  );
+  opacity: 0.26;
+}
+#maple-app .md-stations {
+  position: absolute;
+  top: 41px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+}
+#maple-app .md-stations span {
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--md-ink);
+  border-radius: 50%;
+  background: var(--md-paper);
+}
+#maple-app .md-stations span.md-active {
+  background: var(--md-day);
+}
+#maple-app .md-train {
+  position: absolute;
+  top: 9px;
+  left: 30%;
+  width: 69px;
+  height: 45px;
+  transform: translateX(-50%);
+  transition: left 0.8s cubic-bezier(0.3, 0.05, 0.2, 1);
+  z-index: 2;
+  color: var(--md-ink);
+}
+#maple-app .md-train svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#maple-app .md-train.moving .md-carriage {
+  animation: md-rattle 0.14s ease-in-out 5 alternate;
+}
+#maple-app .md-train.moving .md-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: md-roll 0.75s linear;
+}
+#maple-app .md-date-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-bottom: 21px;
+}
+#maple-app .md-date-grid button {
+  padding: 7px 0 6px;
+  min-height: 53px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+}
+#maple-app .md-date-grid strong {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 1px 7px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+}
+#maple-app .md-date-grid small {
+  font-size: 11px;
+  color: #8b7968;
+}
+#maple-app .md-date-grid button[aria-pressed="true"] strong {
+  background: var(--md-day);
+  border-color: var(--md-ink);
+}
+#maple-app .md-chapter {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  border: 3px solid var(--md-ink);
+  border-radius: var(--md-radius);
+  background: var(--md-day-soft);
+  padding: 13px 12px;
+  transition: background 0.3s;
+  margin-bottom: 23px;
+  min-height: 109px;
+}
+#maple-app .md-chapter-art {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--md-ink);
+  background: var(--md-paper);
+  border-radius: 17px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#maple-app .md-chapter-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#maple-app .md-chapter small {
+  color: #856f5c;
+  display: block;
+  margin-bottom: 2px;
+}
+#maple-app .md-chapter p {
+  font-size: 12px;
+  margin-top: 4px;
+  color: #856f5c;
+  line-height: 1.7;
+}
+#maple-app .md-timeline {
+  position: relative;
+  padding-bottom: 8px;
+}
+#maple-app .md-timeline:before {
+  content: "";
+  position: absolute;
+  left: 56px;
+  top: 17px;
+  bottom: 25px;
+  border-left: 3px dotted var(--md-ink);
+}
+#maple-app .md-item {
+  display: grid;
+  grid-template-columns: 43px 17px minmax(0, 1fr);
+  column-gap: 6px;
+  position: relative;
+  padding-bottom: 22px;
+}
+#maple-app .md-hour {
+  text-align: right;
+  padding-top: 14px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#maple-app .md-hour small {
+  display: block;
+  font-size: 11px;
+  color: #927c65;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+#maple-app .md-node {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--md-ink);
+  border-radius: 50%;
+  background: var(--md-paper);
+  margin-top: 14px;
+  z-index: 1;
+}
+#maple-app .md-node.filled {
+  background: var(--md-day);
+}
+#maple-app .md-stop {
+  background: #fffefa;
+  border: 3px solid var(--md-ink);
+  border-radius: 19px;
+  padding: 12px 12px 11px;
+  min-width: 0;
+}
+#maple-app .md-stop h3 {
+  font-size: 15px;
+  line-height: 1.7;
+  display: inline;
+  background-image: linear-gradient(
+    transparent 79%,
+    var(--md-day-soft) 79%,
+    var(--md-day-soft) 95%,
+    transparent 95%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+#maple-app .md-stop p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #8d7663;
+  margin-top: 5px;
+}
+#maple-app .md-stop-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#maple-app .md-small-button {
+  border: 1.7px solid var(--md-ink);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 11px !important;
+  background: var(--md-paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 31px;
+}
+#maple-app .md-small-button.tint {
+  background: var(--md-day-soft);
+}
+#maple-app .md-transport {
+  padding: 11px 2px 3px;
+  min-width: 0;
+}
+#maple-app .md-transport-title {
+  font-size: 13px;
+  line-height: 1.8;
+}
+#maple-app .md-transport p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #8b7968;
+  margin-top: 4px;
+}
+#maple-app .md-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  border: 1.7px solid var(--md-ink);
+  border-radius: 8px;
+  padding: 2px 6px;
+  background: #dce5c7;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+#maple-app .md-badge.boat {
+  background: #d5e6e9;
+}
+#maple-app .md-badge.bus {
+  background: #e8d9e9;
+}
+#maple-app .md-status {
+  font-size: 11px;
+  color: #98744f;
+  display: block;
+  margin-top: 6px;
+}
+#maple-app .md-small-button svg,
+#maple-app .md-small-button [data-lucide] {
+  width: 12px;
+  height: 12px;
+}
+#maple-app [data-lucide] {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  display: inline-block;
+}
+#maple-app .md-bottom {
+  text-align: center;
+  padding: 20px 15px;
+  border-top: 2px dashed #dcc9ad;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #a77954;
+  background: #fbf0df;
+}
+#maple-app .md-day-note {
+  font-size: 11px;
+  color: #927b65;
+  padding: 2px 0 5px;
+  text-align: center;
+}
+#maple-app .md-panel-title {
+  padding-top: 22px;
+  margin-bottom: 15px;
+}
+#maple-app .md-route {
+  background: var(--md-paper);
+  border: 3px solid var(--md-ink);
+  border-radius: var(--md-radius);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+#maple-app .md-route p {
+  font-size: 12px;
+  margin-top: 9px;
+  color: #8a735e;
+}
+#maple-app .md-route-line {
+  display: flex;
+  margin-top: 15px;
+  gap: 10px;
+}
+#maple-app .md-route-line svg {
+  width: 24px;
+  height: 120px;
+  color: var(--md-red);
+}
+#maple-app .md-route-stops {
+  flex: 1;
+}
+#maple-app .md-route-stops > div {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+#maple-app .md-route-stops small {
+  color: #957e66;
+}
+#maple-app .md-tip {
+  border: 3px solid var(--md-ink);
+  border-radius: var(--md-radius);
+  background: var(--md-day-soft);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+#maple-app .md-tip h3 {
+  margin-bottom: 10px;
+}
+#maple-app .md-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px dashed #bba88d;
+  font-size: 14px;
+}
+#maple-app .md-check-row:last-child {
+  border-bottom: 0;
+}
+#maple-app .md-check-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #bd624d;
+  margin: 0;
+}
+#maple-app .md-check-row:has(input:checked) > span {
+  text-decoration: line-through;
+  color: #8b7968;
+}
+#maple-app .md-feedback {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #9a6f4d;
+  min-height: 0;
+}
+#maple-app .md-feedback:empty {
+  display: none;
+}
+@keyframes md-rattle {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes md-roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 380px) {
+  #maple-app {
+    padding: 10px 4px 18px;
+  }
+  #maple-app .md-hero {
+    padding: 20px 16px 0;
+  }
+  #maple-app h1 {
+    font-size: 25px;
+  }
+  #maple-app .md-count {
+    right: 14px;
+    top: 25px;
+    width: 59px;
+    height: 59px;
+  }
+  #maple-app .md-flights {
+    padding: 5px 14px 18px;
+    gap: 8px;
+  }
+  #maple-app .md-flight-body {
+    padding: 9px 7px;
+  }
+  #maple-app .md-flight-leg strong {
+    font-size: 19px;
+  }
+  #maple-app .md-body {
+    padding: 0 13px 20px;
+  }
+  #maple-app .md-nav {
+    gap: 8px;
+  }
+  #maple-app .md-nav button {
+    min-width: 75px;
+  }
+  #maple-app .md-chapter {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+  #maple-app .md-chapter h2 {
+    font-size: 17px;
+  }
+  #maple-app .md-chapter-art {
+    width: 63px;
+    height: 63px;
+  }
+  #maple-app .md-item {
+    grid-template-columns: 38px 16px minmax(0, 1fr);
+    gap: 5px;
+  }
+  #maple-app .md-timeline:before {
+    left: 50px;
+  }
+  #maple-app .md-stop {
+    padding: 11px 10px;
+  }
+  #maple-app .md-date-grid strong {
+    font-size: 15px;
+    padding: 1px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #maple-app *,
+  #maple-app *:before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:root {
+  font-family: Huninn, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #493c35;
+  background: #f1eadf;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a76143;
+  outline-offset: 4px;
+}
+img {
+  max-width: 100%;
+}
+svg {
+  flex-shrink: 0;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  border: 2px solid #806f60;
+  border-radius: 10px;
+  background: #fffefa;
+  padding: 10px;
+  color: #493c35;
+}
+textarea {
+  resize: vertical;
+}
+.small,
+small {
+  font-size: 12px;
+}
+.muted {
+  color: #897563;
+}
+p {
+  overflow-wrap: anywhere;
+}
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+}
+.text-link {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: #986b4f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #493c35;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  min-height: 44px;
+}
+.primary {
+  background: #e6b28a;
+}
+.secondary {
+  background: #fffcf6;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #8b6c59;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--md-day-soft, #f6e7d2);
+  border: 1.8px solid #493c35;
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 12px;
+  min-height: 36px;
+}
+.map-link:hover {
+  background: #ecd5b4;
+}
+.status {
+  font-size: 10px;
+  background: #f1ebdf;
+  color: #8a755e;
+  border-radius: 6px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+.status.pending {
+  background: #f4e1c5;
+  color: #96653d;
+}
+.status.confirmed {
+  background: #e1e8d3;
+  color: #697653;
+}
+.transport-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1.6px solid #493c35;
+  border-radius: 8px;
+  background: #dce5c7;
+  font-size: 11px;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.transport-badge.bus {
+  background: #e8d9e9;
+}
+.transport-badge.boat {
+  background: #d5e6e9;
+}
+.transport-badge.flight {
+  background: #f0dec2;
+}
+.transport-badge.walk {
+  background: #e9dfc8;
+}
+.md-transport-title h3 {
+  display: inline !important;
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+}
+.stop-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.stop-heading h3 {
+  flex: 1;
+}
+.md-hour strong {
+  font-weight: 400;
+}
+.md-small-button {
+  touch-action: manipulation;
+}
+.complete-button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-top: 1px dashed #d7c5ae;
+  margin-top: 12px;
+  padding: 9px 0 0;
+  font-size: 11px;
+  min-height: 35px;
+  width: 100%;
+  text-align: left;
+  color: #9a856c;
+}
+.complete-button.checked {
+  color: #9a6346;
+}
+.check-square {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #b9a78d;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+}
+.is-done .md-stop h3 {
+  color: #9b8e7d;
+  text-decoration: line-through;
+}
+.is-current .md-stop {
+  border-color: #ad6846;
+  box-shadow: 0 0 0 3px #e4bc8d55;
+}
+.current-ribbon {
+  display: block;
+  font-size: 11px;
+  color: #a6613e;
+  margin-bottom: 7px;
+}
+.event-time {
+  font-variant-numeric: tabular-nums;
+}
+.event-details {
+  margin-top: 10px;
+  border-top: 1px dashed #cdbb9e;
+}
+.event-details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  padding: 12px 0 3px;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #967454;
+  min-height: 40px;
+}
+.event-details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.timeline-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #9a856c;
+  padding-bottom: 17px;
+}
+.md-day-note {
+  line-height: 1.8 !important;
+}
+.md-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.md-nav > a {
+  min-height: 42px;
+  min-width: 90px;
+  padding: 7px 14px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  font-size: 14px;
+}
+.md-nav > a.selected {
+  background: #e9b496;
+  border-color: #493c35;
+}
+.md-top a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.md-bottom small {
+  display: block;
+  font-size: 10px;
+  margin-top: 8px;
+  letter-spacing: 0;
+  color: #9a856c;
+}
+.md-count strong small {
+  font-weight: 400;
+}
+.sagano-train {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.md-train {
+  width: 76px;
+  height: 49px;
+  top: 5px;
+  transition: left 0.8s cubic-bezier(0.3, 0.05, 0.2, 1);
+  will-change: left;
+}
+.md-train.train-moving .train-body {
+  animation: train-rattle 0.13s ease-in-out 6 alternate;
+}
+.md-train > .sagano-train {
+  transform: scaleX(var(--train-direction, 1));
+  transform-origin: center;
+}
+.md-train.train-moving .train-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: train-roll 0.8s linear;
+}
+.network-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 20px 4px;
+  font-size: 10px;
+  color: #9a856c;
+}
+.network-bar > span,
+.network-bar button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.network-bar button {
+  font-size: 10px;
+  padding: 5px;
+}
+.network-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #97a080;
+}
+.network-bar.offline {
+  color: #a46c45;
+}
+.pwa-status-wrap {
+  padding: 0 20px;
+  min-height: 18px;
+  text-align: right;
+}
+.cache-status {
+  font-size: 10px;
+  color: #9a856c;
+}
+.pwa-update {
+  background: #efcf9e !important;
+  border: 1.5px solid #493c35 !important;
+  padding: 8px 11px !important;
+  border-radius: 9px;
+  font-size: 12px !important;
+  margin: 6px 0;
+}
+.install-tip {
+  margin: 12px 20px;
+  background: #f6e7d2;
+  padding: 16px;
+  border: 2px solid #493c35;
+  border-radius: 14px;
+}
+.install-tip p {
+  margin-top: 9px !important;
+  font-size: 12px !important;
+}
+.install-tip button {
+  font-size: 12px !important;
+  padding-top: 10px;
+}
+.page-title {
+  padding: 25px 0 24px;
+}
+.page-title h1 {
+  font-size: 27px !important;
+  margin-top: 9px !important;
+}
+.page-title p {
+  font-size: 12px !important;
+  margin-top: 9px !important;
+  color: #8a735e;
+}
+.paper-card,
+.route-card,
+.hotel-card,
+.md-tip {
+  border: 3px solid #493c35;
+  border-radius: 20px;
+  background: #fffefa;
+  padding: 19px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.paper-card h3 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 12px !important;
+}
+.paper-card p {
+  font-size: 12px !important;
+  color: #897460;
+  margin-bottom: 10px !important;
+}
+.paper-card > .map-link {
+  margin: 8px 8px 0 0;
+}
+.route-card header {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.route-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 2px solid #493c35;
+  border-radius: 10px;
+  background: #f1dfbf;
+}
+.route-card h3 {
+  font-size: 16px !important;
+}
+.route-card .eyebrow {
+  font-size: 9px;
+}
+.route-direction {
+  font-size: 13px !important;
+  margin-top: 15px !important;
+  color: var(--route-color);
+}
+.route-card > .small {
+  font-size: 12px !important;
+  color: #927b64;
+  margin: 7px 0 13px !important;
+}
+.route-card details {
+  border: 2px solid #dbccb6;
+  border-radius: 13px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.route-card summary {
+  font-size: 12px;
+  cursor: pointer;
+  color: #897460;
+  line-height: 1.8;
+}
+.station-diagram {
+  display: flex;
+  margin-top: 12px;
+}
+.station-diagram > div {
+  flex: 1;
+}
+.station {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  font-size: 13px;
+  padding-right: 7px;
+}
+.station strong {
+  font-weight: 400;
+}
+.station span {
+  font-size: 10px;
+  color: #927b64;
+}
+.note {
+  font-size: 12px !important;
+  background: #f6eddf;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 1.9;
+  color: #90795e;
+  margin-top: 12px !important;
+  overflow-wrap: anywhere;
+}
+.walk-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px !important;
+  color: #927b64;
+  padding-top: 10px !important;
+  border-top: 1px dashed #dbccb6;
+  margin-top: 8px !important;
+}
+.event-details .route-card {
+  margin: 10px 0 0;
+  padding: 13px;
+  border-width: 2px;
+  border-radius: 12px;
+}
+.event-details .route-card h3 {
+  font-size: 14px !important;
+}
+.event-details .route-icon {
+  width: 30px;
+  height: 30px;
+}
+.event-details .route-icon svg {
+  width: 17px;
+}
+.event-details .route-card .station {
+  font-size: 12px;
+}
+.event-details .route-card .map-link {
+  font-size: 11px;
+}
+.event-details .route-card summary {
+  font-size: 11px;
+}
+.route-grid {
+  display: grid;
+  gap: 0;
+}
+.transport-flow {
+  background: #f5ecd8;
+}
+.transport-flow > div {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.transport-flow > div > span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.transport-flow strong {
+  font-weight: 400;
+}
+.purple {
+  color: #95799c;
+}
+.transport-flow .text-link {
+  margin: 12px 0;
+}
+.local-notice {
+  font-size: 11px !important;
+  color: #927b64;
+  line-height: 1.9;
+  margin: 10px 0 20px !important;
+}
+.day-reminder {
+  border: 2px solid #493c35;
+  border-radius: 17px;
+  margin: 10px 0 22px;
+  background: #f4ead9;
+  overflow: hidden;
+}
+.day-reminder > summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  min-height: 50px;
+}
+.day-reminder > summary:after {
+  content: "＋";
+  margin-left: auto;
+}
+.day-reminder[open] > summary:after {
+  content: "−";
+}
+.day-reminder > div {
+  padding: 0 15px 15px;
+}
+.day-reminder p {
+  font-size: 12px !important;
+  color: #8b755f;
+  margin: 10px 0 !important;
+}
+.day-reminder h3 {
+  font-size: 14px !important;
+  margin: 12px 0 7px !important;
+}
+.day-reminder .map-link {
+  margin: 8px 0;
+}
+.tour-stop-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tour-stop-list > span {
+  border: 1px solid #cbb99e;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: #fffcf6;
+  font-size: 11px;
+}
+.meal-setting {
+  margin-top: 10px;
+}
+.meal-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.meal-name strong {
+  font-weight: 400;
+  font-size: 14px;
+}
+.meal-name > span {
+  font-size: 10px;
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: #f3e3cc;
+  color: #927357;
+}
+.meal-setting .button-row {
+  gap: 6px;
+}
+.meal-setting .small {
+  font-size: 11px !important;
+}
+.meal-form {
+  border-top: 1px dashed #cbb99e;
+  margin-top: 14px;
+  padding-top: 5px;
+}
+.meal-form label {
+  display: block;
+  font-size: 12px;
+  color: #8a7057;
+  margin: 12px 0;
+}
+.meal-form input,
+.meal-form select,
+.meal-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.meal-presets {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: #9b8569;
+}
+.meal-presets button {
+  font-size: 11px !important;
+  border: 1px solid #bba68b;
+  border-radius: 7px;
+  padding: 4px 6px;
+  background: #fbf0df;
+}
+.meal-form .button-row {
+  margin-top: 14px;
+}
+.flex-meal {
+  border-top: 1px dashed #d4bda0;
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.flex-meal h4 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+}
+.warning {
+  border: 1px solid #c9996d;
+  background: #f7dfc5;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #97613b;
+  margin: 12px 0;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.md-tip {
+  background: #f6e7d2;
+}
+.md-tip h2 {
+  margin-bottom: 12px !important;
+}
+.md-check-row {
+  min-height: 48px;
+}
+.hotel-card {
+  padding: 0;
+  overflow: hidden;
+}
+.hotel-card .card-body {
+  padding: 21px;
+}
+.hotel-card h3 {
+  margin: 10px 0 5px !important;
+  font-size: 19px !important;
+}
+.hotel-card .eyebrow {
+  font-size: 10px;
+}
+.hotel-card p {
+  font-size: 12px !important;
+  margin: 10px 0 !important;
+  color: #8c755e;
+}
+.hotel-dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.hotel-dates small {
+  display: block;
+  font-size: 9px;
+  color: #a2896d;
+}
+.hotel-dates strong {
+  font-size: 22px;
+  font-weight: 400;
+  display: block;
+}
+.hotel-dates strong span {
+  font-size: 11px;
+}
+.dotted {
+  font-size: 11px;
+  color: #b6a185;
+}
+.paid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eef0dd;
+  border-radius: 8px;
+  font-size: 11px;
+  padding: 6px 8px;
+  color: #84916e;
+}
+.upload-button {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.upload-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: #f6ecd9;
+}
+.illustration .md-chapter-art {
+  border: 0;
+}
+.illustration > .sagano-train {
+  max-width: 150px;
+  max-height: 100px;
+}
+.empty {
+  padding: 30px;
+  text-align: center;
+  color: #927b64;
+}
+.md-scenery > .sagano-train {
+  width: 120px;
+  height: 65px;
+}
+@keyframes train-rattle {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes train-roll {
+  to {
+    /* The whole train mirrors on return trips, including wheel rotation. */
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 700px) {
+  #maple-app {
+    padding: 28px 20px 35px;
+  }
+  #maple-app .md-shell {
+    border-radius: 28px;
+  }
+  #maple-app .md-hero {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px 24px 0;
+  }
+  #maple-app .md-hero h1 {
+    font-size: 38px;
+  }
+  #maple-app .md-hero .md-scenery {
+    position: absolute;
+    right: -80px;
+    top: 75px;
+    width: 330px;
+  }
+  #maple-app .md-hero-copy {
+    margin-top: 13px;
+    max-width: 310px;
+  }
+  #maple-app .md-count {
+    right: 25px;
+    top: 25px;
+  }
+  #maple-app .md-flights {
+    max-width: 650px;
+    margin: auto;
+    padding: 32px 24px 24px;
+  }
+  #maple-app .md-body {
+    padding: 0 34px 27px;
+  }
+  #maple-app .md-rail {
+    height: 82px;
+  }
+  #maple-app .md-train {
+    width: 88px;
+    height: 51px;
+    top: 2px;
+  }
+  #maple-app .md-nav {
+    gap: 35px;
+  }
+  #maple-app .md-nav > a {
+    min-width: 110px;
+  }
+  #maple-app .md-chapter {
+    padding: 18px;
+    gap: 19px;
+  }
+  #maple-app .md-chapter h2 {
+    font-size: 23px;
+  }
+  #maple-app .md-chapter-art {
+    width: 80px;
+    height: 80px;
+  }
+  #maple-app .md-item {
+    grid-template-columns: 55px 20px minmax(0, 1fr);
+    gap: 12px;
+  }
+  #maple-app .md-timeline:before {
+    left: 75px;
+  }
+  #maple-app .md-node {
+    margin-left: 1px;
+  }
+  #maple-app .md-hour {
+    font-size: 13px;
+  }
+  #maple-app .md-stop {
+    padding: 17px;
+  }
+  #maple-app .md-stop h3 {
+    font-size: 18px;
+  }
+  #maple-app .md-stop p {
+    font-size: 13px;
+  }
+  #maple-app .md-transport-title h3 {
+    font-size: 16px !important;
+  }
+  #maple-app .md-transport p {
+    font-size: 12px;
+  }
+  #maple-app .route-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  #maple-app .route-card {
+    padding: 17px;
+  }
+  .md-flight-title {
+    font-size: 12px !important;
+  }
+  .md-flight-body {
+    padding: 12px 17px !important;
+  }
+  .md-flight-leg strong {
+    font-size: 23px !important;
+  }
+}
+@media (max-width: 699px) {
+  #maple-app {
+    padding: 0;
+    background: var(--md-paper);
+  }
+  #maple-app .md-shell {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #maple-app .md-hero {
+    padding-top: 23px;
+  }
+  #maple-app .md-nav {
+    gap: 16px;
+  }
+  #maple-app .md-nav > a {
+    min-width: 83px;
+  }
+  #maple-app .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .route-card h3 {
+    font-size: 15px !important;
+  }
+  .network-bar {
+    padding: 10px 17px 3px;
+  }
+  .pwa-status-wrap {
+    padding: 0 17px;
+  }
+  .paper-card,
+  .route-card {
+    padding: 17px;
+  }
+  .transport-flow > div {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .transport-flow > div > span {
+    position: relative;
+  }
+  .transport-flow > div > span > svg:last-child {
+    margin-left: auto;
+  }
+  .map-link {
+    font-size: 11px;
+    min-height: 40px;
+  }
+  .event-details .route-card {
+    margin-left: -3px;
+    margin-right: -3px;
+    padding: 11px;
+  }
+  .md-small-button {
+    min-height: 40px !important;
+  }
+  .meal-form .primary {
+    width: 100%;
+  }
+  .station {
+    font-size: 12px;
+    padding-right: 0;
+  }
+  .station-diagram > svg {
+    width: 32px;
+  }
+  .network-bar button {
+    font-size: 10px !important;
+  }
+  .md-top {
+    position: relative;
+  }
+  .md-flight-leg span {
+    font-size: 11px !important;
+  }
+  .md-flight-title {
+    font-size: 10px !important;
+  }
+}
+@media (max-width: 350px) {
+  #maple-app .md-nav {
+    gap: 6px;
+  }
+  #maple-app .md-nav > a {
+    min-width: 76px;
+    padding: 7px 10px;
+  }
+  #maple-app .md-hero h1 {
+    font-size: 24px;
+  }
+  #maple-app .md-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  #maple-app .md-flight-leg strong {
+    font-size: 17px;
+  }
+  #maple-app .md-date-grid strong {
+    font-size: 14px;
+    padding: 1px 4px;
+  }
+  .stop-heading {
+    flex-wrap: wrap;
+  }
+  .meal-name {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #maple-app .md-train {
+    will-change: auto;
+  }
+}
+.event-art {
+  float: right;
+  width: 66px;
+  height: 60px;
+  margin: 0 0 8px 12px;
+  flex-shrink: 0;
+}
+.md-transport:after,
+.md-stop:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.event-time {
+  font-size: 12px;
+}
+.map-day-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+.map-day-tabs button {
+  flex: 1;
+  background: #fffcf6;
+  border: 2px solid #493c35;
+  border-radius: 15px;
+  padding: 9px 3px;
+  font-weight: bold;
+}
+.map-day-tabs button[aria-pressed="true"] {
+  background: #e7bc7d;
+  box-shadow: 2px 3px 0 #493c35;
+}
+.map-day-tabs small {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.daily-route-map {
+  padding: 14px !important;
+}
+.daily-route-map h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.route-image-button {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+}
+.route-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+}
+.route-image-button > span {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  font-size: 12px;
+  padding: 8px;
+  color: #705846;
+}
+.route-zoom {
+  position: fixed;
+  inset: 0;
+  background: #fffcf6;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.route-zoom-tools {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 2px solid #493c35;
+}
+.route-zoom-tools button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid #493c35;
+  border-radius: 12px;
+  background: #f5dfbf;
+  padding: 8px 12px;
+}
+.route-zoom-scroll {
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.route-zoom-scroll img {
+  display: block;
+  height: auto;
+}
+.map-stop-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.meal-name {
+  flex-wrap: wrap;
+}
+.meal-setting p {
+  overflow-wrap: anywhere;
+}
+.arashiyama-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Huninn, sans-serif;
+  font-weight: 400;
+}
+.route-image-button > .arashiyama-map {
+  max-height: 76vh;
+  aspect-ratio: 1200/1550;
+}
+.route-zoom-scroll .arashiyama-map {
+  width: 100%;
+  height: auto;
+}
+.route-image-button > .illustrated-arashiyama {
+  aspect-ratio: 1019/1403;
+}
+
+/* Four compact tabs preserve the existing mobile visual style. */
+#maple-app .md-nav { gap: 5px; padding-left: 8px; padding-right: 8px; }
+#maple-app .md-nav > a { min-width: 0; flex: 1 1 0; white-space: nowrap; padding: 8px 5px; font-size: 13px; gap: 4px; }
+#maple-app .md-nav > a svg { flex-shrink: 0; width: 15px; }
+.recap-player { aspect-ratio: 16 / 9; min-height: 200px; width: 100%; border: 2px solid #493c35; border-radius: 16px; overflow: hidden; background: #211e1b; }
+.recap-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.recap-empty { text-align: center; padding: 30px 8px; }
+.recap-empty > svg { margin: 0 auto 15px; color: #a5654b; }
+.recap-page .secondary { margin-top: 16px; }
+.recap-form { display: grid; gap: 12px; margin-top: 20px; }
+.recap-form input { min-width: 0; width: 100%; padding: 12px; border: 2px solid #a99a87; border-radius: 12px; background: #fffcf6; font-size: 16px; }
+@media (max-width: 350px) { #maple-app .md-nav > a { font-size: 11px; gap: 3px; padding-inline: 2px; } }
+.recap-chapter {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 36px;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px dashed #d4c7b6;
+}
+.recap-chapter:last-child { border-bottom: 0; }
+.recap-chapter p { margin: 5px 0 0; }
+.actual-timeline { margin: 24px 0; }
+
