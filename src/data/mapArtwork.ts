@@ -8,7 +8,7 @@ export const mapArtwork: Record<string, MapArtwork> = {
   '砂卡礑隧道東口・14:50': { type: 'tunnel', x: 245, y: 570, width: 135 },
   '太魯閣・15:00': { type: 'gorge', x: 220, y: 420, width: 155 },
   '花蓮市・跨年': { type: 'fireworks', x: 480, y: 600, width: 150 },
-  '玉里臭豆腐・東大門店': { type: 'tofu', x: 355, y: 115, width: 140 },
+  '玉里橋頭臭豆腐・花蓮店': { type: 'tofu', x: 355, y: 115, width: 140 },
   '石門洞（麻糬洞）': { type: 'cave', x: 220, y: 275, width: 160 },
   '北回歸線・候選靜浦': { type: 'tropic', x: 485, y: 365, width: 130 },
   '東河・包子': { type: 'bun', x: 160, y: 420, width: 140 },
